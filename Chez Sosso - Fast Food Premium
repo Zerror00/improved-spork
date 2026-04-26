@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chez Sosso - Fast Food Premium</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23FFD60A'/%3E%3Ctext x='50' y='60' font-size='40' font-weight='bold' text-anchor='middle' fill='%23000'%3E🍔%3C/text%3E%3C/svg%3E" alt="Chez Sosso" class="logo">
+                <h1>Chez Sosso</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#specialites">Spécialités</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reservation">Réservation</a></li>
+                <li><a href="#" class="cart-icon" onclick="toggleCart(event)">🛒 <span id="cart-count">0</span></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Chez Sosso</h2>
+            <p class="slogan">Le goût qui te suit partout</p>
+            <p class="tagline">Découvrez nos délicieux burgers, pizzas et bien plus encore!</p>
+            <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior: 'smooth'})">Explorer le Menu</button>
+            <button class="btn btn-secondary" onclick="document.getElementById('reservation').scrollIntoView({behavior: 'smooth'})">Réserver une Table</button>
+        </div>
+    </section>
+
+    <!-- À Propos Section -->
+    <section class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Notre Histoire</h2>
+                    <p>Chez Sosso est né d'une passion pour la gastronomie et la qualité. Depuis nos débuts à Dakar, nous nous engageons à offrir les meilleurs produits avec un service impeccable.</p>
+                    <p>Chaque plat est préparé avec soin, utilisant des ingrédients frais et de qualité supérieure. Nous croyons que la nourriture rapide ne doit pas sacrifier la qualité.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat">
+                        <h3>1000+</h3>
+                        <p>Clients satisfaits</p>
+                    </div>
+                    <div class="stat">
+                        <h3>60+</h3>
+                        <p>Produits délicieux</p>
+                    </div>
+                    <div class="stat">
+                        <h3>24/7</h3>
+                        <p>Disponible</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spécialités Section -->
+    <section id="specialites" class="specialties-section">
+        <div class="container">
+            <h2>Nos Spécialités</h2>
+            <div class="specialties-grid">
+                <div class="specialty-card">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663477215366/bzvAyw8AFjairPjb3ePJDX/burger-premium-2zbPH3NozHRyGVcMi6rpHH.webp" alt="Burger Premium">
+                    <div class="specialty-content">
+                        <h3>Burger Gourmet</h3>
+                        <p>Notre signature avec fromage fondant et légumes frais</p>
+                        <span class="price">3000 CFA</span>
+                    </div>
+                </div>
+                <div class="specialty-card">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663477215366/bzvAyw8AFjairPjb3ePJDX/pizza-premium-kRU4jv5p29fzSFZzNuHrwa.webp" alt="Pizza Margarita">
+                    <div class="specialty-content">
+                        <h3>Pizza Margarita</h3>
+                        <p>Sauce tomate, mozzarella et basil frais</p>
+                        <span class="price">3000 CFA</span>
+                    </div>
+                </div>
+                <div class="specialty-card">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663477215366/bzvAyw8AFjairPjb3ePJDX/chawarma-premium-L7R4PyqnfFQLjkzPv9pEa3.webp" alt="Chawarma">
+                    <div class="specialty-content">
+                        <h3>Chawarma Poulet</h3>
+                        <p>Viande marinée et sauce blanche crémeuse</p>
+                        <span class="price">2000 CFA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horaires & Statut -->
+    <section class="hours-section">
+        <div class="container">
+            <div class="hours-content">
+                <div class="status">
+                    <div class="status-indicator open"></div>
+                    <p>Actuellement <strong>Ouvert</strong></p>
+                </div>
+                <div class="hours-info">
+                    <h3>Horaires d'Ouverture</h3>
+                    <p>Lundi - Dimanche: 10:00 - 23:00</p>
+                    <p>📞 +221 781 218 779</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2>Notre Menu Complet</h2>
+            
+            <!-- Filtres -->
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterMenu('all')">Tous</button>
+                <button class="filter-btn" onclick="filterMenu('Burgers')">Burgers</button>
+                <button class="filter-btn" onclick="filterMenu('Pizza')">Pizzas</button>
+                <button class="filter-btn" onclick="filterMenu('Chawarma')">Chawarma</button>
+                <button class="filter-btn" onclick="filterMenu('Boissons fraîches')">Boissons</button>
+                <button class="filter-btn" onclick="filterMenu('Pâtisserie')">Pâtisserie</button>
+            </div>
+
+            <!-- Grille de produits -->
+            <div class="menu-grid" id="menu-grid">
+                <!-- Les produits seront générés par JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Panier Sidebar -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Mon Panier</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Votre panier est vide</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Total:</strong>
+                <span id="cart-total">0 CFA</span>
+            </div>
+            <button class="btn btn-primary" onclick="checkout()">Passer la commande</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <h2>Avis de Nos Clients</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Meilleur burger de Dakar! Service rapide et personnel accueillant."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨</div>
+                        <div>
+                            <strong>Mamadou</strong>
+                            <span>Client depuis 2024</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Les pizzas sont délicieuses et la livraison est très rapide!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👩</div>
+                        <div>
+                            <strong>Fatou</strong>
+                            <span>Client depuis 2024</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Rapport qualité-prix imbattable. Je recommande vivement!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">👨</div>
+                        <div>
+                            <strong>Ousmane</strong>
+                            <span>Client depuis 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotions Section -->
+    <section class="promotions-section">
+        <div class="container">
+            <h2>Offres Spéciales du Jour</h2>
+            <div class="promotions-grid">
+                <div class="promo-card">
+                    <span class="promo-badge">-20%</span>
+                    <h3>Combo Burger</h3>
+                    <p>Burger + Frites + Boisson</p>
+                    <p class="promo-price">5000 CFA <span class="original">6250 CFA</span></p>
+                </div>
+                <div class="promo-card">
+                    <span class="promo-badge">-15%</span>
+                    <h3>Combo Pizza</h3>
+                    <p>Pizza + Boisson</p>
+                    <p class="promo-price">4000 CFA <span class="original">4700 CFA</span></p>
+                </div>
+                <div class="promo-card">
+                    <span class="promo-badge">Gratuit</span>
+                    <h3>Livraison</h3>
+                    <p>Pour commandes > 10000 CFA</p>
+                    <p class="promo-price">Livraison offerte</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Réservation Section -->
+    <section id="reservation" class="reservation-section">
+        <div class="container">
+            <h2>Réserver une Table</h2>
+            <form class="reservation-form" onsubmit="submitReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nom</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Heure</label>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="people">Nombre de personnes</label>
+                    <input type="number" id="people" min="1" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Réserver</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Contact & Livraison -->
+    <section class="contact-section">
+        <div class="container">
+            <h2>Nous Contacter</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>📞 Téléphone</h3>
+                    <p><a href="tel:+221781218779">+221 781 218 779</a></p>
+                    <p>Disponible 24/7</p>
+                </div>
+                <div class="contact-card">
+                    <h3>📍 Localisation</h3>
+                    <p>Dakar, Sénégal</p>
+                    <p>Livraison dans tout Dakar</p>
+                </div>
+                <div class="contact-card">
+                    <h3>🚚 Livraison</h3>
+                    <p>Partenaire: TiakTiak</p>
+                    <p>Livraison rapide et fiable</p>
+                </div>
+                <div class="contact-card">
+                    <h3>💳 Paiement</h3>
+                    <p>Wave & Orange Money</p>
+                    <p>Paiement sécurisé</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chat Support -->
+    <div class="chat-widget">
+        <button class="chat-btn" onclick="toggleChat()">💬</button>
+        <div class="chat-box" id="chat-box">
+            <div class="chat-header">
+                <h3>Support Chez Sosso</h3>
+                <button class="close-btn" onclick="toggleChat()">×</button>
+            </div>
+            <div class="chat-messages">
+                <div class="message bot">Bonjour! Comment pouvons-nous vous aider?</div>
+            </div>
+            <div class="chat-input">
+                <input type="text" placeholder="Votre message..." onkeypress="handleChatMessage(event)">
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Chez Sosso</h3>
+                    <p>Le goût qui te suit partout</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liens Rapides</h3>
+                    <ul>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#reservation">Réservation</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Suivez-nous</h3>
+                    <p>📱 Facebook | Instagram | WhatsApp</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Chez Sosso. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
